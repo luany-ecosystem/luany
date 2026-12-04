@@ -10,7 +10,8 @@ return [
     // Translations live in lang/{locale}.php — use __('key') in code and views.
     'locale'            => env('APP_LOCALE', 'en'),
     'fallback_locale'   => 'en',
-    'supported_locales' => ['en'],
+    // Comma list in APP_SUPPORTED_LOCALES; unset means [locale, fallback_locale].
+    'supported_locales' => env('APP_SUPPORTED_LOCALES'),
 
     // Template syntax: 'pt' adds Portuguese directive names (@se, @paracada,
     // @secao…) to the English ones in .lte views.
