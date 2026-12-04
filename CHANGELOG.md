@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [1.8.1] — 2026-12-04
 
 ### Fixed
 - `APP_LOCALE` was ignored: `config/app.php` fixed `supported_locales` to `['en']`, so `APP_LOCALE=pt_AO` still served English pages and validation messages. The list now comes from `APP_SUPPORTED_LOCALES` and, when unset, is `[locale, fallback_locale]`.
