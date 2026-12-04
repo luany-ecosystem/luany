@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [1.8.0] — 2026-12-04
 
 ### Added
 - `AGENTS.md` (and `CLAUDE.md`, which imports it): what coding assistants — Claude Code, Copilot, Cursor, Codex — must know about a Luany project, so they stop writing Laravel code. Rewrite it with `luany ai:context` (luany/cli 1.16) after installing `luany/pt` or changing `LUANY_SYNTAX`; your own notes outside the luany markers are kept. `luany new` regenerates it with the installed versions.
