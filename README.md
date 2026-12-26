@@ -1,5 +1,9 @@
 # Luany
 
+[![Packagist](https://img.shields.io/packagist/v/luany/luany)](https://packagist.org/packages/luany/luany) [![CI](https://github.com/luany-ecosystem/luany/actions/workflows/ci.yml/badge.svg)](https://github.com/luany-ecosystem/luany/actions/workflows/ci.yml) [![PHP](https://img.shields.io/packagist/dependency-v/luany/luany/php)](https://packagist.org/packages/luany/luany) [![License](https://img.shields.io/packagist/l/luany/luany)](LICENSE)
+
+**Documentation:** [docs.luany.dev](https://docs.luany.dev) (English · Português)
+
 The application skeleton for the [Luany Framework](https://github.com/luany-ecosystem) — a clean
 starting point with nothing you have to delete first.
 
