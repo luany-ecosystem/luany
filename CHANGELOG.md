@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [1.9.0] — 2026-12-27
 
 ### Added
 - **Worker mode** (luany/framework 1.16):
