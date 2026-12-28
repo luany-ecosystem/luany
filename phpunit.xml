@@ -14,5 +14,6 @@
         <env name="APP_URL" value="http://localhost"/>
         <env name="DB_CONNECTION" value="sqlite"/>
         <env name="DB_NAME" value=":memory:"/>
+        <env name="MAIL_MAILER" value="array"/>
     </php>
 </phpunit>
