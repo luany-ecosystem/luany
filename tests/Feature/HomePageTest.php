@@ -26,6 +26,19 @@ class HomePageTest extends TestCase
         $this->assertStringContainsString('images/luany-mark-64.webp', $response->getBody());
     }
 
+    /** Visitors and crawlers that only read pages get no session: no file, no cookie. */
+    public function test_reading_pages_opens_no_session(): void
+    {
+        foreach (['/', '/does-not-exist'] as $uri) {
+            $app    = require dirname(__DIR__, 2) . '/bootstrap/app.php';
+            $kernel = $app->make(Kernel::class);
+            $kernel->boot();
+            $kernel->handle(new Request('GET', $uri, server: ['REMOTE_ADDR' => '127.0.0.1']));
+
+            $this->assertFalse($app->make('session')->isStarted(), $uri);
+        }
+    }
+
     public function test_unknown_page_renders_the_404_view(): void
     {
         $response = $this->handle('GET', '/does-not-exist');
