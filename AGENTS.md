@@ -30,7 +30,7 @@ This is a **Luany** PHP application (not Laravel or Symfony). Luany has its own 
 - Models extend `Luany\Database\Model` and **always set** `protected string $table` (it is not inferred) and `protected array $fillable`.
 - Queries: `Post::find($id) ?? abort(404)` (a missing model is not a 404 by itself). `Post::where('active = ?', [1])` takes **raw SQL with bindings**; the fluent builder is `Post::query()->where('active', '=', 1)->get()`. Never interpolate input into SQL.
 - Views: LTE — `{{ $x }}` (escaped), `{!! $html !!}` (raw, trusted only), `@if`/`@foreach`, `@extends('layouts.main')`, `@section`/`@endsection`, `@include`.
-- Forms: every POST/PUT/PATCH/DELETE form needs `@csrf` (field `_token`; AJAX: header `X-CSRF-TOKEN`).
+- Forms: every POST/PUT/PATCH/DELETE form needs `@csrf` (field `_token`; AJAX: header `X-CSRF-TOKEN`, with the token in a `<meta>` pushed to the `head` stack of that page, never in the layout: `csrf_token()` opens a session).
 - Validation rules use names like `required|string|email|max:255`.
 
 ## Commands
