@@ -5,7 +5,7 @@ This is a **Luany** PHP application (not Laravel or Symfony). Luany has its own 
 
 ## Project
 
-- Packages: `luany/database` ^1.7, `luany/framework` ^1.10
+- Packages: `luany/database` ^1.16, `luany/framework` ^1.22
 - Database: `sqlite` (DB_CONNECTION)
 - Language for code and views: English
 
@@ -32,6 +32,10 @@ This is a **Luany** PHP application (not Laravel or Symfony). Luany has its own 
 - Views: LTE — `{{ $x }}` (escaped), `{!! $html !!}` (raw, trusted only), `@if`/`@foreach`, `@extends('layouts.main')`, `@section`/`@endsection`, `@include`.
 - Forms: every POST/PUT/PATCH/DELETE form needs `@csrf` (field `_token`; AJAX: header `X-CSRF-TOKEN`, with the token in a `<meta>` pushed to the `head` stack of that page, never in the layout: `csrf_token()` opens a session).
 - Validation rules use names like `required|string|email|max:255`.
+- Who may do what: `authorize('update', $post)` (403) and `can('update', $post)` ask `App\Policies\PostPolicy::update($user, $post)`. Check it in the controller, not only in the view.
+- Uploads: `$path = storage('public')->putUpload('avatars', $data['avatar'])` after validating; `storage('public')->url($path)`. `storage()` is private: send with `storage()->download($path)`. Never use `move_uploaded_file()` or the name the visitor gave.
+- Slow work: a class in `app/Jobs/` that extends `Luany\Framework\Queue\Job`, then `dispatch(new SendInvoice($invoice))`. It may run twice. Tasks at set times go in `bootstrap/schedule.php`.
+- Cache: `cache()->remember('key', 600, fn () => …)`. API clients: `apiTokens()` and the `AuthenticateToken` middleware.
 
 ## Commands
 
