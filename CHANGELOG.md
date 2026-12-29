@@ -14,7 +14,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 - **Requires luany/framework 1.22** and luany/database 1.16: data cache, file storage, authorization, API tokens, queue and scheduler. Nothing needs to be configured to go on as before.
-- `.gitignore`: the page and data caches and `storage/app/`, where uploaded files go. In an existing project, add the lines `/storage/cache/pages/`, `/storage/cache/data/` and `/storage/app/`.
+- `.gitignore`: the page and data caches and `storage/app/`, where uploaded files go. In an existing project, add the lines `/storage/cache/pages/`, `/storage/cache/data/`, `/storage/rate-limits/` and `/storage/app/`.
 
 ## [1.11.0] — 2026-12-28
 
