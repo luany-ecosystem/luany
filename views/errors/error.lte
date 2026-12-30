@@ -1,7 +1,7 @@
 {{-- Every error without a view of its own (404.lte, 500.lte): $status and $message. --}}
 @extends('layouts.main')
 
-@php($title = $status === 419 ? 'This page has expired' : 'Error ' . $status)
+@php($title = [403 => 'No access', 419 => 'This page has expired', 429 => 'Too many requests'][$status] ?? 'Error ' . $status)
 @php($text = $status === 419 ? 'Go back, refresh the page and send the form again.' : $message)
 
 @section('title', $title)
