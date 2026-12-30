@@ -8,7 +8,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [2.0.0] — Unreleased
 
+### Changed
+- **`bootstrap/app.php` is one call**, `Application::create()`: the providers and the global middleware of the application. `public/index.php` is one line.
+- Middleware go in `app/Middleware/`, next to `app/Controllers/`.
+- `views/errors/error.lte` shows every other error, such as an expired form, with the look of the application.
+- Requires luany/framework 2.0 and luany/database 2.0.
+
 ### Removed
+- `app/Http/Kernel.php`, `app/Exceptions/Handler.php`, `app/Http/Middleware/CsrfMiddleware.php` and `app/Providers/DatabaseServiceProvider.php`: the framework does what they did. `views/errors/404.lte` and `500.lte` work as before.
 - `LUANY_SYNTAX` and `LUANY_DEV_LANGUAGE` in `.env.example`, and `syntax` and `dev_language` in `config/app.php`: Luany 2.0 has one language for code, templates and commands.
 
 ## [1.12.0] — 2026-12-29

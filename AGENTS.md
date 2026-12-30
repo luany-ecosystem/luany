@@ -5,9 +5,8 @@ This is a **Luany** PHP application (not Laravel or Symfony). Luany has its own 
 
 ## Project
 
-- Packages: `luany/database` ^1.16, `luany/framework` ^1.22
+- Packages: `luany/database` ^2.0, `luany/framework` ^2.0
 - Database: `sqlite` (DB_CONNECTION)
-- Language for code and views: English
 
 ## Structure
 
@@ -15,9 +14,10 @@ This is a **Luany** PHP application (not Laravel or Symfony). Luany has its own 
 |---|---|
 | `app/Controllers/` | Controllers (`App\Controllers`), extending `App\Controllers\Controller` |
 | `app/Models/` | Models |
-| `app/Http/Middleware/` | Middleware |
+| `app/Middleware/` | Middleware (`App\Middleware`): on a route with `->middleware(...)`, or on every request in `bootstrap/app.php` |
+| `bootstrap/app.php` | The application: providers and global middleware |
 | `routes/*.php` | Routes (`routes/http.php` first, then the others alphabetically) |
-| `views/` | LTE templates (`.lte`): `pages.home` → `views/pages/home.lte` |
+| `views/` | LTE templates (`.lte`): `pages.home` → `views/pages/home.lte`; error pages: `views/errors/{status}.lte` |
 | `database/migrations/`, `database/seeders/` | Migrations and seeders |
 | `config/*.php` | Configuration, read with `config('file.key')` |
 | `tests/` | PHPUnit tests |
@@ -28,7 +28,7 @@ This is a **Luany** PHP application (not Laravel or Symfony). Luany has its own 
 - Controllers return `view('pages.posts.index', [...])`, `redirect('/posts')`, a string, or an array (JSON).
 - Validation: `$data = validate($request->body(), ['title' => 'required|string|max:255']);` — returns only the validated fields; on failure it redirects back with errors.
 - Models extend `Luany\Database\Model` and **always set** `protected string $table` (it is not inferred) and `protected array $fillable`.
-- Queries: `Post::find($id) ?? abort(404)` (a missing model is not a 404 by itself). `Post::where('active = ?', [1])` takes **raw SQL with bindings**; the fluent builder is `Post::query()->where('active', '=', 1)->get()`. Never interpolate input into SQL.
+- Queries: `Post::find($id) ?? abort(404)` (a missing model is not a 404 by itself). `Post::where('active', 1)->orderBy('title')->get()`, `Post::firstWhere('slug', $slug)`; conditions in SQL: `Post::whereRaw('LOWER(title) = ?', [$title])`. Never interpolate input into SQL.
 - Views: LTE — `{{ $x }}` (escaped), `{!! $html !!}` (raw, trusted only), `@if`/`@foreach`, `@extends('layouts.main')`, `@section`/`@endsection`, `@include`.
 - Forms: every POST/PUT/PATCH/DELETE form needs `@csrf` (field `_token`; AJAX: header `X-CSRF-TOKEN`, with the token in a `<meta>` pushed to the `head` stack of that page, never in the layout: `csrf_token()` opens a session).
 - Validation rules use names like `required|string|email|max:255`.
