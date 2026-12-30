@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.0.0] — Unreleased
+
+### Removed
+- `LUANY_SYNTAX` and `LUANY_DEV_LANGUAGE` in `.env.example`, and `syntax` and `dev_language` in `config/app.php`: Luany 2.0 has one language for code, templates and commands.
+
 ## [1.12.0] — 2026-12-29
 
 ### Added
