@@ -27,11 +27,10 @@ and the `DB_*` variables in `.env`.
 ```
 app/
   Controllers/          HTTP controllers
-  Exceptions/Handler    error pages and reporting
-  Http/Kernel           global middleware
+  Middleware/           your middleware
   Models/               database models
-  Providers/            service providers (app, database)
-bootstrap/app.php       application bootstrap
+  Providers/            your services
+bootstrap/app.php       providers and global middleware
 config/app.php          name, environment, URL, timezone, locale
 database/
   migrations/           schema migrations

@@ -37,4 +37,9 @@ class HomePageTest extends TestCase
     {
         $this->get('/does-not-exist')->assertNotFound()->assertSee('Page not found');
     }
+
+    public function test_an_expired_form_gets_a_page_of_the_application(): void
+    {
+        $this->withoutCsrfToken()->post('/')->assertStatus(419)->assertSee('This page has expired');
+    }
 }
